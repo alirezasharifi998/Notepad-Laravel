@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -12,8 +12,7 @@ class RegisterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        // Every one
-        return true;
+         return true;
     }
 
     /**
@@ -26,6 +25,7 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            # TODO: Complexity Check
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
