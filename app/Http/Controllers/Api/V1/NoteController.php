@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\StoreNoteRequest;
 use App\Http\Requests\Api\V1\UpdateNoteRequest;
 use App\Models\Note;
+use App\Http\Resources\Api\V1\NoteResource;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
@@ -21,7 +22,7 @@ class NoteController extends Controller
         // latest --> order by created_at
         $notes = $request->user()->notes()->latest()->get();
 
-        return $notes;
+        return NoteResource::collection($notes);
     }
 
     /**
@@ -33,10 +34,9 @@ class NoteController extends Controller
         $validated = $request->validated();
         $note = $request->user()->notes()->create($validated);
 
-        return response()->json([
-            'message' => 'Note Successfully created',
-            'data' => $note,
-        ], 201); // 201 created 
+        return NoteResource::make($note)
+            ->response()
+            ->setStatusCode(201); // 201 create
     }
 
     /**
@@ -45,7 +45,7 @@ class NoteController extends Controller
     public function show(Note $note)
     {
         $this->authorize('view', $note);
-        return $note;
+        return NoteResource::make($note);
     }
 
     /**
@@ -57,10 +57,7 @@ class NoteController extends Controller
         $validated = $request->validated();
         $note->update($validated);
 
-        return response()->json([
-            'message' => 'Note Updated Successfully',
-            'date' => $note,
-        ], 200); // 200 OK
+        return NoteResource::make($note);
     }
 
     /**
