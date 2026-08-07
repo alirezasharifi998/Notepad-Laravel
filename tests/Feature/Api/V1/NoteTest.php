@@ -85,5 +85,39 @@ class NoteTest extends TestCase
 
     }
 
+    public function test_user_can_update_notes(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
 
+        $note = Note::factory()->create(['user_id' => $user->id, 'status' => 'pending']);
+
+        $response = $this->putJson("/api/v1/notes/{$note->id}", [
+            'title' => 'Updated title',
+            'description' => 'Updated description',
+            'status' => 'completed',
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.status', 'completed');
+
+        $this->assertDatabaseHas('notes', [
+            'id' => $note->id,
+            'title' => 'Updated title',
+            'status' => 'completed',
+        ]);
+    }
+
+    public function test_user_can_delete_note(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
+
+        $note = Note::factory()->create(['user_id' => $user->id]);
+
+        $response = $this->deleteJson("/api/v1/notes/{$note->id}");
+
+        $response->assertStatus(200);
+        $this->assertDatabaseMissing('notes', ['id' => $note->id]);
+    }
 }
