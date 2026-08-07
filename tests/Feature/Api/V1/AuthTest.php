@@ -57,4 +57,26 @@ class AuthTest extends TestCase
 
         $response->assertStatus(401);
     }
+
+    public function test_user_can_logout_and_acc_token_is_removed(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'test@test.com',
+            'password' => bcrypt('12345678'),
+        ]);
+
+        // get token
+        $token = $user->createToken('auth_token')->plainTextToken;
+        $response = $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson('/api/v1/auth/logout');
+
+        $response->assertStatus(200);
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
+    public function test_guest_user_cant_logout()
+    {
+        $response = $this->postJson('/api/v1/auth/logout');
+        $response->assertStatus(401);
+    }
 }
