@@ -13,6 +13,11 @@ class AuthController extends Controller
 {
     public function register(RegisterRequest $request)
     {
+        /*
+         TODO: 
+         - [ ] Check user already exists
+         - [ ] Add error Handling   
+         */
         $validated = $request->validated();
 
         $user = User::create([
@@ -34,10 +39,15 @@ class AuthController extends Controller
     public function login(LoginRequest $request)
     {
 
+        /*
+        TODO: 
+        - [ ] ADD error handling 
+        */
+
         $validated = $request->validated();
         $user = User::where('email', $validated['email'])->first();
 
-        // imported from Document
+        // IMPORETED FROM DOCUMENT (session based authentication)
         // if (Auth::attempt($validated)) {
         //     $request->session()->regenerate();
 
