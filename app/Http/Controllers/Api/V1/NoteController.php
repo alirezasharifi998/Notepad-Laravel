@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\StoreNoteRequest;
 use Illuminate\Http\Request;
+
 
 class NoteController extends Controller
 {
@@ -14,16 +16,23 @@ class NoteController extends Controller
     {
         // latest --> order by created_at
         $notes = $request->user()->notes()->latest()->get();
-        
-        return $notes; 
+
+        return $notes;
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreNoteRequest $request)
     {
-        //
+
+        $validated = $request->validated();
+        $note = $request->user()->notes()->create($validated);
+
+        return response()->json([
+            'message' => 'Note Successfully created',
+            'data' => $note,
+        ], 201); // 201 created 
     }
 
     /**

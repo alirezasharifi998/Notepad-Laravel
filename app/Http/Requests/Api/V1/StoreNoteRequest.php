@@ -12,7 +12,8 @@ class StoreNoteRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // every authenticated user    
+        return true;
     }
 
     /**
@@ -22,8 +23,11 @@ class StoreNoteRequest extends FormRequest
      */
     public function rules(): array
     {
+        // only put not patch - just for simplicy
         return [
-            //
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status' => ['required', 'in:pending,completed'],
         ];
     }
 }
