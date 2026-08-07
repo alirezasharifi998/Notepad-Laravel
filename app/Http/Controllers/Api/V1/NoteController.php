@@ -7,10 +7,12 @@ use App\Http\Requests\Api\V1\StoreNoteRequest;
 use App\Http\Requests\Api\V1\UpdateNoteRequest;
 use App\Models\Note;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 
 class NoteController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
@@ -42,6 +44,7 @@ class NoteController extends Controller
      */
     public function show(Note $note)
     {
+        $this->authorize('view', $note);
         return $note;
     }
 
@@ -50,6 +53,7 @@ class NoteController extends Controller
      */
     public function update(UpdateNoteRequest $request, Note $note)
     {
+        $this->authorize('update', $note);
         $validated = $request->validated();
         $note->update($validated);
 
@@ -65,6 +69,7 @@ class NoteController extends Controller
     public function destroy(Note $note)
     {
         // TODO: Add existence checking 
+        $this->authorize('delete', $note);
         $note->delete();
 
         return response()->json(['message' => 'Note deleted successfully'], 200); // 200 OK
