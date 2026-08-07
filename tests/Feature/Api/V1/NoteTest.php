@@ -61,5 +61,29 @@ class NoteTest extends TestCase
         $response->assertStatus(401);
     }
 
+    public function test_user_cannot_view_other_users_note(): void
+    {
+        $owner = User::factory()->create();
+        $another = User::factory()->create();
+
+        $note = Note::factory()->create(['user_id' => $owner->id]);
+
+        Sanctum::actingAs($another);
+
+        $response = $this->getJson("/api/v1/notes/{$note->id}");
+        $response->assertStatus(403);
+    }
+
+    public function test_user_cant_view_non_existence_note(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
+
+        $response = $this->getJson('/api/v1/notes/99999');
+
+        $response->assertStatus(404);
+
+    }
+
 
 }
