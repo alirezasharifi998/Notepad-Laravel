@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\RegisterRequest;
+use App\Http\Requests\Api\V1\LoginRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -27,6 +29,36 @@ class AuthController extends Controller
                 'token' => $token,
             ],
         ], 201); // 201 Created
+    }
 
+    public function login(LoginRequest $request)
+    {
+
+        $validated = $request->validated();
+        $user = User::where('email', $validated['email'])->first();
+
+        // imported from Document
+        // if (Auth::attempt($validated)) {
+        //     $request->session()->regenerate();
+
+        //     // return redirect()->intended('dashboard');
+        // }
+
+
+        if (! $user || ! Hash::check($validated['password'], $user->password)) {
+            return response()->json([
+                'message' => 'Invalid credentials',
+            ], 401); // 401 Unauthorized
+        }
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'Login successful',
+            'data' => [
+                'user' => $user,
+                'token' => $token,
+            ],
+        ]);
     }
 }
