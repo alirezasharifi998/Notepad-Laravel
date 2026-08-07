@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['title', 'description', 'status'])]
-#[Hidden(['id', 'created_at', 'user_id'])]
+#[Hidden([ 'created_at', 'user_id'])]
 class Note extends Model
 {
 
