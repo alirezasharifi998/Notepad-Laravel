@@ -1,8 +1,15 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+    return response()->json([
+        "details" => "user details",
+    ], 200);
+});
+
+Route::prefix('v1/auth')->name('v1.auth.')->group(function () {
+    Route::post('/register', [AuthController::class, 'register'])->name('register');
+});
