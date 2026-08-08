@@ -21,3 +21,11 @@ Route::post('/spa/login', function (Request $request) {
 
     return response()->json(['message' => 'Logged in', 'user' => Auth::user()]);
 })->middleware('web');
+
+Route::post('/spa/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return response()->json(['message' => 'Logged out']);
+})->middleware(['web', 'auth:sanctum']);
