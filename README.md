@@ -2,6 +2,8 @@
 
 A simple note management REST API built with Laravel, using Sanctum for authentication, plus a lightweight Blade UI for managing notes in the browser.
 
+> This is my first project in PHP and Laravel — coming from a Python/Django background. Built as part of a backend developer assessment task.
+
 ## Features
 
 - User registration, login, and logout (Laravel Sanctum — token-based)
