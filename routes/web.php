@@ -13,7 +13,7 @@ Route::post('/spa/login', function (Request $request) {
         'password' => ['required'],
     ]);
 
-    if (!Auth::attempt($request->only('email', 'password'))) {
+    if (!Auth::attempt($request->validated())) {
         return response()->json(['message' => 'Invalid credentials'], 401);
     }
 
